@@ -195,10 +195,10 @@ document.getElementById("shareSosBtn").onclick = () => {
 };
 
 document.getElementById("sosBtn").onclick = () => {
-  if (sosTimer) { clearInterval(sosTimer); sosTimer = null; document.body.classList.remove("sos-flash"); return; }
+  if (sosTimer) { clearInterval(sosTimer); sosTimer = null; document.querySelector(".container").classList.remove("sos-flash"); return; }
   if (navigator.vibrate) navigator.vibrate();
   speakNow(lang === "mr" ? "वाचवा! मला तातडीची मदत हवी आहे!" : (lang === "hi" ? "बचाओ! मुझे तुरंत मदद चाहिए!" : "Emergency! Need urgent help!"));
-  sosTimer = setInterval(() => document.body.classList.toggle("sos-flash"), 250);
+  sosTimer = setInterval(() => document.querySelector(".container").classList.toggle("sos-flash"), 250);
 };
 
 document.getElementById("cloudBtn").onclick = async () => {
