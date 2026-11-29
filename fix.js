@@ -206,3 +206,16 @@ document.getElementById("cloudBtn").onclick = async () => {
   const sb = document.getElementById("summaryOutput"); sb.style.display = "block";
   sb.innerText = "📋 Clinical & Sensory Report:\n• " + history.join("\n• ");
 };
+
+document.getElementById("sosBtn").onclick = () => {
+  const box = document.querySelector(".container");
+  if (sosTimer) { clearInterval(sosTimer); sosTimer = null; box.style.backgroundColor = "#111827"; document.body.style.backgroundColor = "#090d16"; return; }
+  if (navigator.vibrate) navigator.vibrate();
+  speakNow(lang === "mr" ? "वाचवा! मला तातडीची मदत हवी आहे!" : (lang === "hi" ? "बचाओ! मुझे तुरंत मदद चाहिए!" : "Emergency! I need urgent help right now!"));
+  let flip = false;
+  sosTimer = setInterval(() => {
+    flip = !flip;
+    box.style.backgroundColor = flip ? "#dc2626" : "#111827";
+    document.body.style.backgroundColor = flip ? "#7f1d1d" : "#090d16";
+  }, 250);
+};
