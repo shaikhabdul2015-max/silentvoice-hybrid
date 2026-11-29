@@ -255,3 +255,54 @@ document.getElementById("snapBtn").onclick = async () => {
     speakNow(fallbackVis);
   }
 };
+
+// v6.0 OMNISCIENCE: Marathi Language + Autonomous AI Medical Triage Agent
+document.getElementById("langMr").onclick = () => { lang = "mr"; setGroup(["langEn","langHi","langMr"], "langMr"); };
+const origSpeak = speakNow;
+window.speakNowV6 = (txt) => {
+  try {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(txt);
+    u.lang = lang === "hi" ? "hi-IN" : (lang === "mr" ? "mr-IN" : "en-US");
+    u.rate = emotion === "pain" ? 0.8 : (emotion === "urgent" ? 1.25 : 1.0);
+    window.speechSynthesis.speak(u);
+  } catch(e){}
+};
+
+const runTriage = (raw) => {
+  const b = document.getElementById("triageBanner"), low = raw.toLowerCase();
+  b.style.display = "block";
+  if (low.includes("pain") || low.includes("help") || low.includes("accident") || emotion === "urgent") {
+    b.style.borderColor = "#ef4444"; b.style.background = "#450a0a";
+    b.innerHTML = `🔴 <strong>AI TRIAGE: CRITICAL EMERGENCY</strong><br/>Immediate medical attention needed! <a href="tel:108" style="display:inline-block;margin-top:5px;background:#ef4444;color:white;padding:4px 10px;border-radius:6px;text-decoration:none;">📞 CALL 108 AMBULANCE</a>`;
+  } else if (low.includes("medicine") || low.includes("fever")) {
+    b.style.borderColor = "#f59e0b"; b.style.background = "#451a03";
+    b.innerHTML = `🟡 <strong>AI TRIAGE: MODERATE CARE</strong><br/>Pharmacy or OPD consultation recommended.`;
+  } else {
+    b.style.borderColor = "#10b981"; b.style.background = "#064e3b";
+    b.innerHTML = `🟢 <strong>AI TRIAGE: ROUTINE ASSISTANCE</strong><br/>Standard communication active.`;
+  }
+};
+
+document.getElementById("speakBtn").onclick = async () => {
+  const text = document.getElementById("inputWords").value.trim();
+  if (!text) return;
+  runTriage(text);
+  const t0 = performance.now(), out = document.getElementById("spokenOutput"); out.innerText = "Processing...";
+  const targetLang = lang === "hi" ? "Hindi" : (lang === "mr" ? "Marathi" : "English");
+  const mrFallback = { water: "कृपया मला पिण्यासाठी थोडे पाणी द्या.", pain: "मला छातीत खूप दुखत आहे, कृपया लगेच डॉक्टरांना बोलवा.", medicine: "मला ताप आहे, कृपया औषध द्या.", help: "माफ करा, मला तातडीच्या मदतीची गरज आहे." };
+  try {
+    const res = await Promise.race([
+      hybridModel.generateContent(`Convert into ONE ${emotion} spoken sentence in ${targetLang} only: ${text}`),
+      new Promise((_, r) => setTimeout(() => r("t"), 950))
+    ]);
+    const s = res.response.text().trim();
+    updateTelemetry("OMNISCIENCE AI", Math.round(performance.now() - t0));
+    out.innerText = s; history.push(`[${targetLang.toUpperCase()}] User: ${s}`); document.getElementById("inputWords").value = ""; speakNowV6(s);
+  } catch (e) {
+    let s = fallback(text);
+    if (lang === "mr") { for (let k in mrFallback) if (text.toLowerCase().includes(k)) s = mrFallback[k]; }
+    updateTelemetry("EDGE TRIAGE", Math.round(performance.now() - t0));
+    out.innerText = s; history.push(`[${targetLang.toUpperCase()}] User: ${s}`); document.getElementById("inputWords").value = ""; speakNowV6(s);
+  }
+};

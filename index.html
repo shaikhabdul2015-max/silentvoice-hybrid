@@ -44,7 +44,7 @@
       <span id="telLatency">⏱️ LATENCY: 0ms</span>
     </div>
     <div class="header">
-      <h1>SilentVoice TITAN v5.0 APEX</h1>
+      <h1>SilentVoice TITAN v6.0 OMNISCIENCE</h1>
       <button type="button" class="sos-btn" id="sosBtn">🚨 SOS</button>
     </div>
 
@@ -58,7 +58,7 @@
     <div id="view1">
       <div class="row">
         <button type="button" class="pill active" id="langEn">🇺🇸 English</button>
-        <button type="button" class="pill" id="langHi">🇮🇳 हिंदी</button>
+        <button type="button" class="pill" id="langHi">🇮🇳 हिंदी</button><button type="button" class="pill" id="langMr">🚩 मराठी</button>
       </div>
       <div class="row">
         <button type="button" class="pill active" id="emoCalm">😊 Polite</button>
@@ -73,7 +73,7 @@
       </div>
       <textarea id="inputWords" placeholder="Tap chips or type broken words..."></textarea>
       <button type="button" class="btn btn-speak" id="speakBtn">🗣️ Emotion-Voice Speak (On-Device)</button>
-      <div class="out-box">
+      <div id="triageBanner" class="info-box" style="display:none;border-color:#ef4444;font-weight:bold;"></div><div class="out-box">
         <span id="spokenOutput">Ready to speak...</span>
         <button type="button" id="repeatBtn" style="background:#eab308;border:none;padding:6px 10px;border-radius:8px;font-size:1rem;cursor:pointer;">🔊</button>
       </div>
