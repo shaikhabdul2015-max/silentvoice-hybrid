@@ -35,7 +35,7 @@ document.getElementById("speakBtn").onclick = async () => {
   speakNow(" "); // मोबाइल स्पीकर अनलॉक करने के लिए
   try {
     const aiPromise = hybridModel.generateContent("Convert into ONE polite spoken sentence only: " + text);
-    const timeout = new Promise((_, rej) => setTimeout(() => rej("timeout"), 3000));
+    const timeout = new Promise((_, rej) => setTimeout(() => rej("timeout"), 800));
     const res = await Promise.race([aiPromise, timeout]);
     const s = res.response.text().trim();
     out.innerText = s; history.push("User: " + s); document.getElementById("inputWords").value = ""; speakNow(s);
