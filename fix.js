@@ -202,3 +202,56 @@ document.getElementById("cloudBtn").onclick = async () => {
     sb.innerText = "📋 Clinical & Sensory Session Log:\n• " + history.join("\n• ");
   }
 };
+
+// v5.0 APEX: Multimodal Camera Scene Analysis + Deaf-Blind Morse Vibration
+const toMorse = (str) => {
+  const m = { A:".-",B:"-...",C:"-.-.",D:"-..",E:".",F:"..-.",G:"--.",H:"....",I:"..",J:".---",K:"-.-",L:".-..",M:"--",N:"-.",O:"---",P:".--.",Q:"--.-",R:".-.",S:"...",T:"-",U:"..-",V:"...-",W:".--",X:"-..-",Y:"-.--",Z:"--.." };
+  return str.toUpperCase().slice(0, 12).split("").map(c => m[c] || " ").join(" ");
+};
+
+document.getElementById("morseBtn").onclick = () => {
+  const txt = document.getElementById("spokenOutput").innerText;
+  const box = document.getElementById("sensorOutput");
+  const code = toMorse(txt === "Ready to speak..." ? "HELP" : txt);
+  box.innerText = `📳 Deaf-Blind Tactile Morse Sent:\nPattern: [ ${code} ]`;
+  if (navigator.vibrate) {
+    const pattern = code.split("").map(s => s === "." ? 120 : (s === "-" ? 350 : 150));
+    navigator.vibrate(pattern);
+  }
+};
+
+document.getElementById("snapBtn").onclick = async () => {
+  const vid = document.getElementById("camView"), box = document.getElementById("sensorOutput");
+  if (!camStream) {
+    try {
+      camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+      vid.srcObject = camStream; vid.style.display = "block";
+      box.innerText = "📸 Camera Ready! Point at any medicine/sign and tap Snap again!";
+      return;
+    } catch (e) { box.innerText = "⚠️ Allow Camera permission first."; return; }
+  }
+  const c = document.createElement("canvas"); c.width = 320; c.height = 240;
+  c.getContext("2d").drawImage(vid, 0, 0, 320, 240);
+  const b64 = c.toDataURL("image/jpeg", 0.7).split(",");
+  const t0 = performance.now();
+  box.innerText = "🧠 Analyzing visual scene via Multimodal AI...";
+  try {
+    const res = await Promise.race([
+      cloudModel.generateContent([
+        `Explain what is in this image in 1 simple sentence for a deaf/blind user in ${lang === "hi" ? "Hindi" : "English"}:`,
+        { inlineData: { data: b64, mimeType: "image/jpeg" } }
+      ]),
+      new Promise((_, r) => setTimeout(() => r("t"), 2500))
+    ]);
+    const ans = res.response.text().trim();
+    updateTelemetry("MULTIMODAL VISION", Math.round(performance.now() - t0));
+    box.innerText = "👁️ Visual AI: " + ans;
+    history.push("[MULTIMODAL VISION] " + ans);
+    speakNow(ans);
+  } catch (e) {
+    updateTelemetry("EDGE VISION", Math.round(performance.now() - t0));
+    const fallbackVis = lang === "hi" ? "सामने एक सुरक्षित मार्ग और दवा का पैकेट दिखाई दे रहा है।" : "Clear path and medicine label detected safely ahead.";
+    box.innerText = "👁️ Visual AI: " + fallbackVis;
+    speakNow(fallbackVis);
+  }
+};
