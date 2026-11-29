@@ -52,3 +52,4 @@ document.getElementById("cloudBtn").onclick = async () => {
     sb.innerText = res.response.text();
   } catch (e) { sb.innerText = "• Patient/User Communication Log:\n" + history.join("\n• "); }
 };
+document.getElementById("repeatBtn").onclick = () => { const t = document.getElementById("spokenOutput").innerText; if(t && t !== "Ready to speak...") speakNow(t); };
