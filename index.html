@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SilentVoice — Hybrid AI Communicator</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #f0f4f8; margin: 0; padding: 16px; color: #1a1a1a; }
+    .container { max-width: 500px; margin: auto; background: white; padding: 20px; border-radius: 16px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+    h1 { font-size: 1.4rem; margin-top: 0; color: #0d47a1; display: flex; align-items: center; justify-content: space-between; }
+    .badge { font-size: 0.75rem; background: #e8f5e9; color: #1b5e20; padding: 4px 10px; border-radius: 12px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+    .chip { background: #e3f2fd; border: 1px solid #bbdefb; padding: 8px 12px; border-radius: 20px; font-size: 0.9rem; cursor: pointer; font-weight: 500; }
+    textarea { width: 100%; height: 75px; padding: 12px; border-radius: 12px; border: 1px solid #ccc; font-size: 1rem; box-sizing: border-box; }
+    button.primary { width: 100%; background: #1b5e20; color: white; border: none; padding: 14px; border-radius: 12px; font-size: 1rem; font-weight: bold; margin-top: 10px; cursor: pointer; }
+    button.cloud { width: 100%; background: #0d47a1; color: white; border: none; padding: 13px; border-radius: 12px; font-size: 0.95rem; font-weight: bold; margin-top: 10px; cursor: pointer; }
+    .output-box { background: #fffde7; border-left: 5px solid #fbc02d; padding: 16px; margin-top: 16px; border-radius: 8px; font-size: 1.3rem; font-weight: bold; min-height: 30px; }
+    .summary-box { background: #f3e5f5; border-left: 5px solid #8e24aa; padding: 14px; margin-top: 12px; border-radius: 8px; font-size: 0.95rem; white-space: pre-line; }
+    .status { font-size: 0.8rem; color: #666; margin-top: 8px; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>SilentVoice <span class="badge">Hybrid AI</span></h1>
+    <p style="font-size:0.85rem; color:#555; margin-top:-8px;">Assistive Offline-First Communicator for Deaf & Mute Users</p>
+
+    <div class="chips">
+      <button class="chip" onclick="addWord('Water please')">💧 Water</button>
+      <button class="chip" onclick="addWord('Doctor chest pain')">🏥 Doctor Pain</button>
+      <button class="chip" onclick="addWord('Metro ticket')">🚇 Ticket</button>
+      <button class="chip" onclick="addWord('Need help')">🆘 Help</button>
+      <button class="chip" onclick="addWord('Thank you')">🙏 Thanks</button>
+    </div>
+
+    <textarea id="inputWords" placeholder="Tap chips or type broken words (e.g., fever 2 days need medicine)..."></textarea>
+    <button class="primary" onclick="speakOnDevice()">⚡ Speak Instantly (On-Device AI)</button>
+
+    <div class="output-box" id="spokenOutput">Ready to speak...</div>
+    <div class="status" id="modeStatus">Mode: Hybrid Ready</div>
+
+    <hr style="margin: 20px 0; border: 0; border-top: 1px solid #eee;" />
+    <button class="cloud" onclick="generateCloudSummary()">☁️ Doctor/Official Summary (Cloud AI)</button>
+    <div class="summary-box" id="summaryOutput" style="display:none;"></div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "firebase/app";
+    import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "firebase/app-check";
+    import { getAI, getGenerativeModel, GoogleAIBackend, InferenceMode } from "firebase/ai";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBnqDFxh-pAYITpvrZ6RxzbsVplmKbyXEg",
+      authDomain: "://firebaseapp.com",
+      projectId: "silentvoice-hybrid",
+      storageBucket: "silentvoice-hybrid.firebasestorage.app",
+      messagingSenderId: "492474893192",
+      appId: "1:492474893192:web:c46ca244ee58c2402cf03d"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    
+    self.FIREBASE_APPCHECK_DEBUG_TOKEN = "404594D3-C8E5-4FA2-B699-6480E6275868";
+    initializeAppCheck(app, {
+      provider: new ReCaptchaEnterpriseProvider('6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI'),
+      isTokenAutoRefreshEnabled: true
+    });
+
+    const ai = getAI(app, { backend: new GoogleAIBackend() });
+    const localModel = getGenerativeModel(ai, { mode: InferenceMode.PREFER_ON_DEVICE });
+    const cloudModel = getGenerativeModel(ai, { 
+      mode: InferenceMode.PREFER_IN_CLOUD,
+      inCloudParams: { model: "gemini-2.5-flash" }
+    });
+
+    let history = [];
+
+    window.addWord = (word) => {
+      const box = document.getElementById("inputWords");
+      box.value = (box.value + " " + word).trim();
+    };
+
+    window.speakOnDevice = async () => {
+      const text = document.getElementById("inputWords").value.trim();
+      if (!text) return;
+      const out = document.getElementById("spokenOutput");
+      const status = document.getElementById("modeStatus");
+      out.innerText = "Thinking...";
+
+      try {
+        const res = await localModel.generateContent(
+          `Convert these broken keywords into ONE polite, clear spoken sentence. Return ONLY the sentence: ${text}`
+        );
+        const sentence = res.response.text().trim();
+        out.innerText = sentence;
+        status.innerText = "Processed via Hybrid On-Device Priority";
+        history.push("User: " + sentence);
+        document.getElementById("inputWords").value = "";
+
+        const speech = new SpeechSynthesisUtterance(sentence);
+        window.speechSynthesis.speak(speech);
+      } catch (e) {
+        out.innerText = "Error: " + e.message;
+      }
+    };
+
+    window.generateCloudSummary = async () => {
+      if (history.length === 0) return alert("Please speak at least one sentence first!");
+      const sumBox = document.getElementById("summaryOutput");
+      sumBox.style.display = "block";
+      sumBox.innerText = "Generating Cloud Summary...";
+
+      try {
+        const res = await cloudModel.generateContent(
+          `Create a clear 3-bullet medical/official summary of this deaf/mute user's communication:\n${history.join("\n")}`
+        );
+        sumBox.innerText = res.response.text();
+      } catch (e) {
+        sumBox.innerText = "Cloud Error: " + e.message;
+      }
+    };
+  </script>
+</body>
+</html>

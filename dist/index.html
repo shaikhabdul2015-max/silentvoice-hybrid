@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SilentVoice — Hybrid AI Communicator</title>
+  <style>body{color:#1a1a1a;background:#f0f4f8;margin:0;padding:16px;font-family:system-ui,sans-serif}.container{background:#fff;border-radius:16px;max-width:500px;margin:auto;padding:20px;box-shadow:0 4px 15px #00000014}h1{color:#0d47a1;justify-content:space-between;align-items:center;margin-top:0;font-size:1.4rem;display:flex}.badge{color:#1b5e20;background:#e8f5e9;border-radius:12px;padding:4px 10px;font-size:.75rem}.chips{flex-wrap:wrap;gap:8px;margin:12px 0;display:flex}.chip{cursor:pointer;background:#e3f2fd;border:1px solid #bbdefb;border-radius:20px;padding:8px 12px;font-size:.9rem;font-weight:500}textarea{box-sizing:border-box;border:1px solid #ccc;border-radius:12px;width:100%;height:75px;padding:12px;font-size:1rem}button.primary{color:#fff;cursor:pointer;background:#1b5e20;border:none;border-radius:12px;width:100%;margin-top:10px;padding:14px;font-size:1rem;font-weight:700}button.cloud{color:#fff;cursor:pointer;background:#0d47a1;border:none;border-radius:12px;width:100%;margin-top:10px;padding:13px;font-size:.95rem;font-weight:700}.output-box{background:#fffde7;border-left:5px solid #fbc02d;border-radius:8px;min-height:30px;margin-top:16px;padding:16px;font-size:1.3rem;font-weight:700}.summary-box{white-space:pre-line;background:#f3e5f5;border-left:5px solid #8e24aa;border-radius:8px;margin-top:12px;padding:14px;font-size:.95rem}.status{color:#666;text-align:center;margin-top:8px;font-size:.8rem}</style>
+  <script type="module" crossorigin src="/assets/index-B7vksVFS.js"></script>
+</head>
+<body>
+  <div class="container">
+    <h1>SilentVoice <span class="badge">Hybrid AI</span></h1>
+    <p style="font-size:0.85rem; color:#555; margin-top:-8px;">Assistive Offline-First Communicator for Deaf & Mute Users</p>
+
+    <div class="chips">
+      <button class="chip" onclick="addWord('Water please')">💧 Water</button>
+      <button class="chip" onclick="addWord('Doctor chest pain')">🏥 Doctor Pain</button>
+      <button class="chip" onclick="addWord('Metro ticket')">🚇 Ticket</button>
+      <button class="chip" onclick="addWord('Need help')">🆘 Help</button>
+      <button class="chip" onclick="addWord('Thank you')">🙏 Thanks</button>
+    </div>
+
+    <textarea id="inputWords" placeholder="Tap chips or type broken words (e.g., fever 2 days need medicine)..."></textarea>
+    <button class="primary" onclick="speakOnDevice()">⚡ Speak Instantly (On-Device AI)</button>
+
+    <div class="output-box" id="spokenOutput">Ready to speak...</div>
+    <div class="status" id="modeStatus">Mode: Hybrid Ready</div>
+
+    <hr style="margin: 20px 0; border: 0; border-top: 1px solid #eee;" />
+    <button class="cloud" onclick="generateCloudSummary()">☁️ Doctor/Official Summary (Cloud AI)</button>
+    <div class="summary-box" id="summaryOutput" style="display:none;"></div>
+  </div>
+
+</body>
+</html>
