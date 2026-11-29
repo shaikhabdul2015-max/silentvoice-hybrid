@@ -138,3 +138,27 @@ document.addEventListener("click", function(e) {
   }
 });
 </script>
+<script>
+window.speechSynthesis.onvoiceschanged = function() { window._voices = window.speechSynthesis.getVoices(); };
+window._voices = window.speechSynthesis.getVoices();
+document.addEventListener("click", function(e) {
+  if (e.target && (e.target.id === "speakBtn" || e.target.id === "repeatBtn")) {
+    setTimeout(function() {
+      var txt = document.getElementById("spokenOutput").innerText;
+      if (!txt || txt === "Ready to speak..." || txt === "Processing...") return;
+      var isDevanagari = /[\u0900-\u097F]/.test(txt);
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(txt);
+      var vs = window._voices || window.speechSynthesis.getVoices();
+      if (isDevanagari) {
+        var indVoice = vs.find(function(v){ return v.lang && (v.lang.indexOf("hi") !== -1 || v.lang.indexOf("mr") !== -1); });
+        if (indVoice) u.voice = indVoice;
+        u.lang = "hi-IN";
+      } else {
+        u.lang = "en-US";
+      }
+      window.speechSynthesis.speak(u);
+    }, 1050);
+  }
+});
+</script>
