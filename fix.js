@@ -13,7 +13,7 @@ const hybridModel = getGenerativeModel(ai, { mode: InferenceMode.PREFER_ON_DEVIC
 const cloudModel = getGenerativeModel(ai, { mode: InferenceMode.PREFER_IN_CLOUD, inCloudParams: { model: "gemini-3.8-flash" } });
 
 let lang = "en", emotion = "polite", history = [], sosTimer = null, camStream = null, radarActive = false, currentCoords = "Location pending";
-const setTab = (n) =>.forEach(i => { document.getElementById("t"+i).classList.toggle("active", i===n); document.getElementById("view"+i).classList.toggle("hidden", i!==n); });
+const setTab = (n) => new Array(1,2,3).forEach(i => { document.getElementById("t"+i).classList.toggle("active", i===n); document.getElementById("view"+i).classList.toggle("hidden", i!==n); });
 document.getElementById("t1").onclick = () => setTab(1);
 document.getElementById("t2").onclick = () => setTab(2);
 document.getElementById("t3").onclick = () => setTab(3);
