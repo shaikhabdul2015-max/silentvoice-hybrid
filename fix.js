@@ -219,3 +219,22 @@ document.getElementById("sosBtn").onclick = () => {
     document.body.style.backgroundColor = flip ? "#7f1d1d" : "#090d16";
   }, 250);
 };
+
+window._sosLoop = null;
+window.toggleSOS = () => {
+  const c = document.querySelector(".container");
+  if (window._sosLoop) {
+    clearInterval(window._sosLoop); window._sosLoop = null;
+    c.style.background = "#111827"; document.body.style.background = "#090d16";
+    window.speechSynthesis.cancel();
+    return;
+  }
+  try { navigator.vibrate(); } catch(e){}
+  speakNow(lang === "mr" ? "वाचवा! मला तातडीची मदत हवी आहे!" : (lang === "hi" ? "बचाओ! मुझे तुरंत मदद चाहिए!" : "Emergency! I need urgent help right now!"));
+  let on = false;
+  window._sosLoop = setInterval(() => {
+    on = !on;
+    c.style.background = on ? "#dc2626" : "#111827";
+    document.body.style.background = on ? "#7f1d1d" : "#090d16";
+  }, 250);
+};
