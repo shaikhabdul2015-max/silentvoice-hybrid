@@ -1,9 +1,9 @@
-# SilentVoice Ultra — 360° Sensory Hybrid AI Communicator
+# SilentVoice TITAN v4.0 — 360° Sensory Hybrid AI Communicator
 
 Built for the **#BuildHybridAI 2026 Hackathon** using **Firebase AI Logic** (`PREFER_ON_DEVICE` + `PREFER_IN_CLOUD`) and **Firebase App Check**.
 
-## 🌟 Why SilentVoice Ultra is Unique (World-First Innovations)
-Most assistive apps treat deaf and mute users as robotic text-to-speech typists. **SilentVoice Ultra** creates a complete **360° Sensory Bridge** that works offline-first with zero latency:
+## 🌟 Why SilentVoice TITAN v4.0 is Unique (World-First Innovations)
+Most assistive apps treat deaf and mute users as robotic text-to-speech typists. **SilentVoice TITAN v4.0** creates a complete **360° Sensory Bridge** that works offline-first with zero latency:
 
 1. **👁️ Hands-Free Camera Gesture-to-Speech (On-Device Vision Motion AI):** If a patient's hands are trembling or injured and they cannot type, waving a hand in front of the front camera instantly triggers spoken help alerts without touching the screen.
 2. **💓 Emotion-Aware Voice Modulation (Polite, In Pain, Urgent):** Dynamically alters both AI sentence phrasing and Web Speech pitch/rate (`0.8x` deep slow tone for pain vs. `1.25x` high urgent tone for emergencies) so listeners immediately feel the user's emotional urgency.
