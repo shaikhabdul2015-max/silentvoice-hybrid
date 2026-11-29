@@ -3,56 +3,65 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SilentVoice Pro — Two-Way Hybrid AI</title>
+  <title>SilentVoice Ultra — Sensory Hybrid AI</title>
   <style>
-    body { font-family: system-ui, sans-serif; background: #eef2f6; margin: 0; padding: 12px; color: #1a1a1a; transition: background 0.2s; }
-    .container { max-width: 500px; margin: auto; background: white; padding: 18px; border-radius: 18px; box-shadow: 0 6px 20px rgba(0,0,0,0.1); }
+    body { font-family: system-ui, sans-serif; background: #0f172a; margin: 0; padding: 12px; color: #f8fafc; transition: 0.2s; }
+    .container { max-width: 500px; margin: auto; background: #1e293b; padding: 16px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.4); border: 1px solid #334155; }
     .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-    h1 { font-size: 1.3rem; margin: 0; color: #0d47a1; }
-    .sos-btn { background: #d32f2f; color: white; border: none; padding: 8px 14px; border-radius: 20px; font-weight: bold; cursor: pointer; animation: pulse 2s infinite; }
-    @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(211,47,47,0.6); } 70% { box-shadow: 0 0 0 10px rgba(211,47,47,0); } 100% { box-shadow: 0 0 0 0 rgba(211,47,47,0); } }
-    .lang-bar { display: flex; gap: 8px; margin-bottom: 12px; }
-    .lang-btn { flex: 1; padding: 8px; border-radius: 10px; border: 1px solid #ccc; background: #f8f9fa; font-weight: bold; cursor: pointer; }
-    .lang-btn.active { background: #0d47a1; color: white; border-color: #0d47a1; }
+    h1 { font-size: 1.25rem; margin: 0; color: #38bdf8; }
+    .sos-btn { background: #ef4444; color: white; border: none; padding: 7px 14px; border-radius: 20px; font-weight: bold; cursor: pointer; }
+    .row { display: flex; gap: 6px; margin-bottom: 10px; }
+    .pill { flex: 1; padding: 7px; border-radius: 10px; border: 1px solid #475569; background: #0f172a; color: #cbd5e1; font-size: 0.8rem; font-weight: bold; cursor: pointer; }
+    .pill.active { background: #0284c7; color: white; border-color: #38bdf8; }
     .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
-    .chip { background: #e3f2fd; border: 1px solid #bbdefb; padding: 7px 11px; border-radius: 18px; font-size: 0.85rem; cursor: pointer; }
-    textarea { width: 100%; height: 65px; padding: 10px; border-radius: 10px; border: 1px solid #ccc; font-size: 1rem; box-sizing: border-box; }
-    button.primary { width: 100%; background: #1b5e20; color: white; border: none; padding: 13px; border-radius: 10px; font-size: 1rem; font-weight: bold; margin-top: 8px; cursor: pointer; }
-    button.listen { width: 100%; background: #e65100; color: white; border: none; padding: 13px; border-radius: 10px; font-size: 1rem; font-weight: bold; margin-top: 12px; cursor: pointer; }
-    button.cloud { width: 100%; background: #4a148c; color: white; border: none; padding: 12px; border-radius: 10px; font-size: 0.95rem; font-weight: bold; margin-top: 12px; cursor: pointer; }
-    .output-row { display: flex; gap: 8px; align-items: center; margin-top: 12px; }
-    .output-box { flex: 1; background: #fffde7; border-left: 5px solid #fbc02d; padding: 14px; border-radius: 8px; font-size: 1.2rem; font-weight: bold; }
-    .listen-box { background: #fff3e0; border-left: 5px solid #ff9800; padding: 12px; margin-top: 10px; border-radius: 8px; font-size: 1rem; }
-    .summary-box { background: #f3e5f5; border-left: 5px solid #8e24aa; padding: 12px; margin-top: 10px; border-radius: 8px; font-size: 0.9rem; white-space: pre-line; }
-    .sos-active { background: #ff1744 !important; }
+    .chip { background: #334155; color: #e2e8f0; border: 1px solid #475569; padding: 6px 11px; border-radius: 16px; font-size: 0.82rem; cursor: pointer; }
+    textarea { width: 100%; height: 58px; padding: 10px; border-radius: 12px; border: 1px solid #475569; background: #0f172a; color: white; font-size: 0.95rem; box-sizing: border-box; }
+    .btn { width: 100%; border: none; padding: 12px; border-radius: 12px; font-size: 0.95rem; font-weight: bold; margin-top: 8px; cursor: pointer; color: white; }
+    .btn-speak { background: linear-gradient(90deg, #16a34a, #15803d); }
+    .btn-cam { background: linear-gradient(90deg, #0284c7, #0369a1); }
+    .btn-radar { background: linear-gradient(90deg, #d97706, #b45309); }
+    .btn-listen { background: linear-gradient(90deg, #ea580c, #c2410c); }
+    .btn-cloud { background: linear-gradient(90deg, #7e22ce, #6b21a8); }
+    .out-box { background: #fef08a; color: #1e293b; padding: 12px; border-radius: 10px; font-weight: bold; font-size: 1.1rem; margin-top: 10px; display: flex; justify-content: space-between; align-items: center; }
+    .info-box { background: #0f172a; border-left: 4px solid #38bdf8; padding: 10px; margin-top: 8px; border-radius: 8px; font-size: 0.88rem; white-space: pre-line; }
+    video { width: 100%; height: 130px; object-fit: cover; border-radius: 12px; margin-top: 8px; display: none; border: 2px solid #38bdf8; }
+    .sos-flash { background: #dc2626 !important; }
   </style>
 </head>
 <body>
   <div class="container">
     <div class="header">
-      <h1>SilentVoice Pro <span style="font-size:0.7rem;background:#e8f5e9;color:#1b5e20;padding:3px 8px;border-radius:10px;">Hybrid AI</span></h1>
+      <h1>SilentVoice Ultra <span style="font-size:0.65rem;background:#0284c7;color:white;padding:2px 7px;border-radius:8px;">360° AI</span></h1>
       <button type="button" class="sos-btn" id="sosBtn">🚨 SOS</button>
     </div>
-    <div class="lang-bar">
-      <button type="button" class="lang-btn active" id="langEn">🇺🇸 English</button>
-      <button type="button" class="lang-btn" id="langHi">🇮🇳 हिंदी (Hindi)</button>
+    <div class="row">
+      <button type="button" class="pill active" id="langEn">🇺🇸 English</button>
+      <button type="button" class="pill" id="langHi">🇮🇳 हिंदी</button>
+    </div>
+    <div class="row">
+      <button type="button" class="pill active" id="emoCalm">😊 Polite</button>
+      <button type="button" class="pill" id="emoPain">😣 In Pain</button>
+      <button type="button" class="pill" id="emoUrgent">⚡ Urgent</button>
     </div>
     <div class="chips">
       <button type="button" class="chip" id="c1">💧 Water</button>
       <button type="button" class="chip" id="c2">🏥 Chest Pain</button>
-      <button type="button" class="chip" id="c3">🚇 Ticket</button>
-      <button type="button" class="chip" id="c4">💊 Medicine</button>
+      <button type="button" class="chip" id="c3">💊 Medicine</button>
+      <button type="button" class="chip" id="c4">🆘 Help</button>
     </div>
     <textarea id="inputWords" placeholder="Tap chips or type broken words..."></textarea>
-    <button type="button" class="primary" id="speakBtn">⚡ Speak for Me (On-Device AI)</button>
-    <div class="output-row">
-      <div class="output-box" id="spokenOutput">Ready to speak...</div>
-      <button type="button" id="repeatBtn" style="padding:14px;border-radius:8px;border:none;background:#fbc02d;font-size:1.2rem;cursor:pointer;">🔊</button>
+    <button type="button" class="btn btn-speak" id="speakBtn">🗣️ Emotion-Voice Speak (On-Device AI)</button>
+    <div class="out-box">
+      <span id="spokenOutput">Ready to speak...</span>
+      <button type="button" id="repeatBtn" style="background:#eab308;border:none;padding:8px 12px;border-radius:8px;font-size:1.1rem;cursor:pointer;">🔊</button>
     </div>
-    <button type="button" class="listen" id="listenBtn">🎙️ Listen to Other Person (Live Caption + AI)</button>
-    <div class="listen-box" id="listenOutput" style="display:none;"></div>
-    <button type="button" class="cloud" id="cloudBtn">☁️ Generate Medical/Official Report (Cloud AI)</button>
-    <div class="summary-box" id="summaryOutput" style="display:none;"></div>
+    <button type="button" class="btn btn-cam" id="camBtn">👁️ Hand-Wave Gesture Speak (Camera AI)</button>
+    <video id="camView" autoplay playsinline muted></video>
+    <button type="button" class="btn btn-radar" id="radarBtn">📡 Ambient Danger Sound Radar (Vibrate Alert)</button>
+    <button type="button" class="btn btn-listen" id="listenBtn">🎙️ Listen to Other Person (Live Caption)</button>
+    <div class="info-box" id="sensorOutput" style="display:none;"></div>
+    <button type="button" class="btn btn-cloud" id="cloudBtn">☁️ Generate Cloud Medical/Official Report</button>
+    <div class="info-box" id="summaryOutput" style="display:none;border-color:#a855f7;"></div>
   </div>
   <script type="module" src="/fix.js"></script>
 </body>
