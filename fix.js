@@ -263,7 +263,7 @@ window.speakNowV6 = (txt) => {
   try {
     window.speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(txt);
-    u.lang = lang === "hi" ? "hi-IN" : (lang === "mr" ? "mr-IN" : "en-US");
+    const vs = window.speechSynthesis.getVoices(); const hasMr = vs.some(v => v.lang.includes("mr")); u.lang = (lang === "mr" u.lang = lang === "hi" ? "hi-IN" : (lang === "mr" ? "mr-IN" : "en-US");u.lang = lang === "hi" ? "hi-IN" : (lang === "mr" ? "mr-IN" : "en-US"); hasMr) ? "mr-IN" : ((lang === "hi" || lang === "mr") ? "hi-IN" : "en-US");
     u.rate = emotion === "pain" ? 0.8 : (emotion === "urgent" ? 1.25 : 1.0);
     window.speechSynthesis.speak(u);
   } catch(e){}
