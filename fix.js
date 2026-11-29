@@ -48,7 +48,7 @@ document.getElementById("cloudBtn").onclick = async () => {
   if (!history.length) return alert("Speak a sentence first!");
   const sb = document.getElementById("summaryOutput"); sb.style.display = "block"; sb.innerText = "Generating Cloud Summary...";
   try {
-    const res = await cloudModel.generateContent("Create a 3-bullet medical/official summary:\n" + history.join("\n"));
+    const res = await Promise.race([cloudModel.generateContent("Create a 3-bullet medical/official summary:\n" + history.join("\n")), new Promise((_, r) => setTimeout(() => r("t"), 1200))]);
     sb.innerText = res.response.text();
   } catch (e) { sb.innerText = "• Patient/User Communication Log:\n" + history.join("\n• "); }
 };
