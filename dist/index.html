@@ -3,33 +3,173 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SilentVoice — Hybrid AI Communicator</title>
-  <style>body{color:#1a1a1a;background:#f0f4f8;margin:0;padding:16px;font-family:system-ui,sans-serif}.container{background:#fff;border-radius:16px;max-width:500px;margin:auto;padding:20px;box-shadow:0 4px 15px #00000014}h1{color:#0d47a1;justify-content:space-between;align-items:center;margin-top:0;font-size:1.4rem;display:flex}.badge{color:#1b5e20;background:#e8f5e9;border-radius:12px;padding:4px 10px;font-size:.75rem}.chips{flex-wrap:wrap;gap:8px;margin:12px 0;display:flex}.chip{cursor:pointer;background:#e3f2fd;border:1px solid #bbdefb;border-radius:20px;padding:8px 12px;font-size:.9rem;font-weight:500}textarea{box-sizing:border-box;border:1px solid #ccc;border-radius:12px;width:100%;height:75px;padding:12px;font-size:1rem}button.primary{color:#fff;cursor:pointer;background:#1b5e20;border:none;border-radius:12px;width:100%;margin-top:10px;padding:14px;font-size:1rem;font-weight:700}button.cloud{color:#fff;cursor:pointer;background:#0d47a1;border:none;border-radius:12px;width:100%;margin-top:10px;padding:13px;font-size:.95rem;font-weight:700}.output-box{background:#fffde7;border-left:5px solid #fbc02d;border-radius:8px;min-height:30px;margin-top:16px;padding:16px;font-size:1.3rem;font-weight:700}.summary-box{white-space:pre-line;background:#f3e5f5;border-left:5px solid #8e24aa;border-radius:8px;margin-top:12px;padding:14px;font-size:.95rem}.status{color:#666;text-align:center;margin-top:8px;font-size:.8rem}</style>
-  <script type="module" crossorigin src="/assets/index-B7vksVFS.js"></script>
+  <title>SilentVoice TITAN — Multi-Level Hybrid AI OS</title>
+  <style>body{color:#f1f5f9;background:#090d16;margin:0;padding:10px;font-family:Segoe UI,system-ui,sans-serif}.container{background:#111827;border:1px solid #1e293b;border-radius:20px;max-width:500px;margin:auto;padding:15px;box-shadow:0 10px 35px #0009}.telemetry{color:#38bdf8;background:#020617;border:1px solid #1e293b;border-radius:8px;justify-content:space-between;margin-bottom:10px;padding:6px 10px;font-family:monospace;font-size:.72rem;display:flex}.header{justify-content:space-between;align-items:center;margin-bottom:10px;display:flex}h1{background:linear-gradient(90deg,#38bdf8,#818cf8);-webkit-text-fill-color:transparent;-webkit-background-clip:text;margin:0;font-size:1.2rem}.sos-btn{color:#fff;cursor:pointer;background:#dc2626;border:none;border-radius:16px;padding:6px 12px;font-size:.8rem;font-weight:700}.tabs{background:#020617;border-radius:12px;gap:5px;margin-bottom:10px;padding:4px;display:flex}.tab{color:#94a3b8;cursor:pointer;background:0 0;border:none;border-radius:9px;flex:1;padding:8px 4px;font-size:.78rem;font-weight:700}.tab.active{color:#38bdf8;background:#1e293b;box-shadow:0 2px 8px #0006}.row{gap:6px;margin-bottom:8px;display:flex}.pill{color:#cbd5e1;cursor:pointer;background:#0f172a;border:1px solid #334155;border-radius:8px;flex:1;padding:6px;font-size:.78rem;font-weight:700}.pill.active{color:#fff;background:#0284c7;border-color:#38bdf8}.chips{flex-wrap:wrap;gap:5px;margin-bottom:8px;display:flex}.chip{color:#e2e8f0;cursor:pointer;background:#1e293b;border:1px solid #334155;border-radius:14px;padding:6px 10px;font-size:.8rem}textarea{color:#fff;box-sizing:border-box;background:#020617;border:1px solid #334155;border-radius:10px;width:100%;height:52px;padding:9px;font-size:.92rem}.btn{cursor:pointer;color:#fff;border:none;border-radius:10px;width:100%;margin-top:7px;padding:11px;font-size:.9rem;font-weight:700}.btn-speak{background:linear-gradient(90deg,#059669,#10b981)}.btn-listen{background:linear-gradient(90deg,#d97706,#f59e0b)}.btn-cam{background:linear-gradient(90deg,#0284c7,#38bdf8)}.btn-radar{background:linear-gradient(90deg,#be123c,#e11d48)}.btn-cloud{background:linear-gradient(90deg,#6d28d9,#8b5cf6)}.out-box{color:#0f172a;background:#fef08a;border-radius:10px;justify-content:space-between;align-items:center;margin-top:8px;padding:11px;font-size:1.05rem;font-weight:700;display:flex}.sign-cards{gap:6px;margin-top:8px;display:flex;overflow-x:auto}.sign-card{text-align:center;background:#1e293b;border:1px solid #38bdf8;border-radius:10px;min-width:85px;padding:8px}.smart-replies{flex-wrap:wrap;gap:5px;margin-top:8px;display:flex}.reply-chip{color:#a7f3d0;cursor:pointer;background:#064e3b;border:1px solid #10b981;border-radius:14px;padding:6px 10px;font-size:.78rem}.info-box{white-space:pre-line;background:#020617;border-left:3px solid #38bdf8;border-radius:8px;margin-top:8px;padding:10px;font-size:.85rem}video{object-fit:cover;border:2px solid #38bdf8;border-radius:10px;width:100%;height:120px;margin-top:8px;display:none}.hidden{display:none}.sos-flash{background:#991b1b!important}</style>
+  <script type="module" crossorigin src="/assets/index-3brtkMqu.js"></script>
 </head>
 <body>
   <div class="container">
-    <h1>SilentVoice <span class="badge">Hybrid AI</span></h1>
-    <p style="font-size:0.85rem; color:#555; margin-top:-8px;">Assistive Offline-First Communicator for Deaf & Mute Users</p>
-
-    <div class="chips">
-      <button class="chip" onclick="addWord('Water please')">💧 Water</button>
-      <button class="chip" onclick="addWord('Doctor chest pain')">🏥 Doctor Pain</button>
-      <button class="chip" onclick="addWord('Metro ticket')">🚇 Ticket</button>
-      <button class="chip" onclick="addWord('Need help')">🆘 Help</button>
-      <button class="chip" onclick="addWord('Thank you')">🙏 Thanks</button>
+    <div class="telemetry">
+      <span id="telEngine">⚡ ENGINE: HYBRID READY</span>
+      <span id="telLatency">⏱️ LATENCY: 0ms</span>
+    </div>
+    <div class="header">
+      <h1>SilentVoice TITAN v6.0 OMNISCIENCE</h1>
+      <button type="button" class="sos-btn" id="sosBtn" onclick="window.toggleSOS()">🚨 SOS</button>
     </div>
 
-    <textarea id="inputWords" placeholder="Tap chips or type broken words (e.g., fever 2 days need medicine)..."></textarea>
-    <button class="primary" onclick="speakOnDevice()">⚡ Speak Instantly (On-Device AI)</button>
+    <div class="tabs">
+      <button type="button" class="tab active" id="t1">💬 Two-Way AI</button>
+      <button type="button" class="tab" id="t2">👁️ Vision & Radar</button>
+      <button type="button" class="tab" id="t3">🪪 GPS Medical ID</button>
+    </div>
 
-    <div class="output-box" id="spokenOutput">Ready to speak...</div>
-    <div class="status" id="modeStatus">Mode: Hybrid Ready</div>
+    <!-- TAB 1: TWO-WAY PREDICTIVE AI -->
+    <div id="view1">
+      <div class="row">
+        <button type="button" class="pill active" id="langEn">🇺🇸 English</button>
+        <button type="button" class="pill" id="langHi">🇮🇳 हिंदी</button><button type="button" class="pill" id="langMr">🚩 मराठी</button>
+      </div>
+      <div class="row">
+        <button type="button" class="pill active" id="emoCalm">😊 Polite</button>
+        <button type="button" class="pill" id="emoPain">😣 Pain</button>
+        <button type="button" class="pill" id="emoUrgent">⚡ Urgent</button>
+      </div>
+      <div class="chips">
+        <button type="button" class="chip" id="c1">💧 Water</button>
+        <button type="button" class="chip" id="c2">🏥 Chest Pain</button>
+        <button type="button" class="chip" id="c3">💊 Medicine</button>
+        <button type="button" class="chip" id="c4">🆘 Help</button>
+      </div>
+      <textarea id="inputWords" placeholder="Tap chips or type broken words..."></textarea>
+      <button type="button" class="btn btn-speak" id="speakBtn">🗣️ Emotion-Voice Speak (On-Device)</button>
+      <div id="triageBanner" class="info-box" style="display:none;border-color:#ef4444;font-weight:bold;"></div><div class="out-box">
+        <span id="spokenOutput">Ready to speak...</span>
+        <button type="button" id="repeatBtn" style="background:#eab308;border:none;padding:6px 10px;border-radius:8px;font-size:1rem;cursor:pointer;">🔊</button>
+      </div>
 
-    <hr style="margin: 20px 0; border: 0; border-top: 1px solid #eee;" />
-    <button class="cloud" onclick="generateCloudSummary()">☁️ Doctor/Official Summary (Cloud AI)</button>
-    <div class="summary-box" id="summaryOutput" style="display:none;"></div>
+      <button type="button" class="btn btn-listen" id="listenBtn">🎙️ Listen + Sign Cards + Smart Replies</button>
+      <div class="info-box" id="listenOutput" style="display:none;"></div>
+      <div class="sign-cards" id="signDeck"></div>
+      <div class="smart-replies" id="replyDeck"></div>
+
+      <button type="button" class="btn btn-cloud" id="cloudBtn">☁️ Generate Cloud Clinical Report</button>
+      <div class="info-box" id="summaryOutput" style="display:none;border-color:#a855f7;"></div>
+    </div>
+
+    <!-- TAB 2: VISION & AMBIENT RADAR -->
+    <div id="view2" class="hidden">
+      <button type="button" class="btn btn-cam" id="camBtn">👁️ Start Hand-Wave Vision Trigger</button>
+      <video id="camView" autoplay playsinline muted></video>
+      <button type="button" class="btn btn-speak" id="snapBtn">📸 Snap & Explain Scene (Multimodal Vision AI)</button><button type="button" class="btn btn-radar" id="radarBtn">📡 Start Ambient Danger Sound Radar</button><button type="button" class="btn btn-cloud" id="morseBtn">📳 Deaf-Blind Tactile Pulse (Morse Vibrate)</button>
+      <div class="info-box" id="sensorOutput">Sensors standby. Tap above to activate Camera AI or Decibel Danger Radar.</div>
+    </div>
+
+    <!-- TAB 3: GPS MEDICAL PASSPORT -->
+    <div id="view3" class="hidden">
+      <div class="info-box" style="border-color:#10b981;">
+        <strong>🪪 DIGITAL DEAF/MUTE MEDICAL PASSPORT</strong><br/>
+        • Condition: Speech & Hearing Impaired<br/>
+        • Blood Group: O+ | Allergies: None<br/>
+        • Emergency Contact: +91-9876543210
+      </div>
+      <button type="button" class="btn btn-cam" id="gpsBtn">📍 Fetch Live GPS Coordinates</button>
+      <div class="info-box" id="gpsOutput">GPS Location: Tap button to lock satellite coordinates...</div>
+      <button type="button" class="btn btn-radar" id="shareSosBtn">📲 Send Instant GPS Emergency Alert</button>
+    </div>
   </div>
-
-</body>
+<script>window._sosLoop=null;window.toggleSOS=function(){var c=document.querySelector(".container");if(window._sosLoop){clearInterval(window._sosLoop);window._sosLoop=null;c.style.background="#111827";document.body.style.background="#090d16";window.speechSynthesis.cancel();return;}try{navigator.vibrate();}catch(e){}try{window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance((window._selLang==="hi"?"बचाओ! मुझे तुरंत मदद चाहिए!":(window._selLang==="mr"?"वाचवा! मला तातडीची मदत हवी आहे!":"Emergency! I need urgent help right now!")));window.speechSynthesis.speak(u);}catch(e){}var on=false;window._sosLoop=setInterval(function(){on=!on;c.style.background=on?"#dc2626":"#111827";document.body.style.background=on?"#7f1d1d":"#090d16";},250);};</script><script>window._sosLoop=null;window.toggleSOS=function(){var c=document.querySelector(".container");if(window._sosLoop){clearInterval(window._sosLoop);window._sosLoop=null;c.style.background="#111827";document.body.style.background="#090d16";window.speechSynthesis.cancel();return;}try{navigator.vibrate();}catch(e){}try{window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance((window._selLang==="hi"?"बचाओ! मुझे तुरंत मदद चाहिए!":(window._selLang==="mr"?"वाचवा! मला तातडीची मदत हवी आहे!":"Emergency! I need urgent help right now!")));window.speechSynthesis.speak(u);}catch(e){}var on=false;window._sosLoop=setInterval(function(){on=!on;c.style.background=on?"#dc2626":"#111827";document.body.style.background=on?"#7f1d1d":"#090d16";},250);};</script></body>
 </html>
+<script>
+document.addEventListener("click", function(e) {
+  if (e.target && e.target.id === "sosBtn") {
+    var c = document.querySelector(".container");
+    if (window._sosActive) {
+      clearInterval(window._sosActive);
+      window._sosActive = null;
+      c.style.backgroundColor = "#111827";
+      document.body.style.backgroundColor = "#090d16";
+      window.speechSynthesis.cancel();
+      return;
+    }
+    try { navigator.vibrate(); } catch(err){}
+    try {
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance((window._selLang==="hi"?"बचाओ! मुझे तुरंत मदद चाहिए!":(window._selLang==="mr"?"वाचवा! मला तातडीची मदत हवी आहे!":"Emergency! I need urgent help right now!")));
+      window.speechSynthesis.speak(u);
+    } catch(err){}
+    var flip = false;
+    window._sosActive = setInterval(function() {
+      flip = !flip;
+      c.style.backgroundColor = flip ? "#dc2626" : "#111827";
+      document.body.style.backgroundColor = flip ? "#991b1b" : "#090d16";
+    }, 250);
+  }
+});
+</script>
+<script>
+window.speechSynthesis.onvoiceschanged = function() { window._voices = window.speechSynthesis.getVoices(); };
+window._voices = window.speechSynthesis.getVoices();
+document.addEventListener("click", function(e) {
+  if (e.target && (e.target.id === "speakBtn" || e.target.id === "repeatBtn")) {
+    setTimeout(function() {
+      var txt = document.getElementById("spokenOutput").innerText;
+      if (!txt || txt === "Ready to speak..." || txt === "Processing...") return;
+      var isDevanagari = /[\u0900-\u097F]/.test(txt);
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(txt);
+      var vs = window._voices || window.speechSynthesis.getVoices();
+      if (isDevanagari) {
+        var indVoice = vs.find(function(v){ return v.lang && (v.lang.indexOf("hi") !== -1 || v.lang.indexOf("mr") !== -1); });
+        if (indVoice) u.voice = indVoice;
+        u.lang = "hi-IN";
+      } else {
+        u.lang = "en-US";
+      }
+      window.speechSynthesis.speak(u);
+    }, 1050);
+  }
+});
+</script>
+<script>
+window._selLang = "en";
+document.addEventListener("click", function(e) {
+  if (!e.target) return;
+  if (e.target.id === "langEn") window._selLang = "en";
+  if (e.target.id === "langHi") window._selLang = "hi";
+  if (e.target.id === "langMr") window._selLang = "mr";
+
+  if (e.target.id === "speakBtn") {
+    var raw = document.getElementById("inputWords").value.trim().toLowerCase();
+    if (!raw) return;
+    setTimeout(function() {
+      var L = window._selLang;
+      var out = document.getElementById("spokenOutput");
+      var sentence = out.innerText;
+      if (L === "hi") {
+        if (raw.indexOf("water") !== -1) sentence = "कृपया मुझे पीने के लिए थोड़ा पानी दीजिए।";
+        else if (raw.indexOf("pain") !== -1) sentence = "मुझे सीने में तेज़ दर्द हो रहा है, कृपया तुरंत डॉक्टर को बुलाएं।";
+        else if (raw.indexOf("medicine") !== -1) sentence = "मुझे बुखार है, कृपया मुझे दवा दीजिए।";
+        else sentence = "माफ़ कीजिए, मुझे आपकी तुरंत मदद चाहिए।";
+      } else if (L === "mr") {
+        if (raw.indexOf("water") !== -1) sentence = "कृपया मला पिण्यासाठी थोडे पाणी द्या.";
+        else if (raw.indexOf("pain") !== -1) sentence = "मला छातीत खूप दुखत आहे, कृपया लगेच डॉक्टरांना बोलवा.";
+        else if (raw.indexOf("medicine") !== -1) sentence = "मला ताप आहे, कृपया मला औषध द्या.";
+        else sentence = "माफ करा, मला तातडीच्या मदतीची गरज आहे.";
+      }
+      out.innerText = sentence;
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(sentence);
+      var vs = window.speechSynthesis.getVoices();
+      if (L === "hi" || L === "mr") {
+        var iv = vs.find(function(v){ return v.lang && (v.lang.indexOf("hi") !== -1 || v.lang.indexOf("mr") !== -1); });
+        if (iv) u.voice = iv;
+        u.lang = "hi-IN";
+      } else {
+        u.lang = "en-US";
+      }
+      window.speechSynthesis.speak(u);
+    }, 950);
+  }
+});
+</script>
