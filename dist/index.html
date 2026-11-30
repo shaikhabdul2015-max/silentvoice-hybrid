@@ -173,3 +173,30 @@ document.addEventListener("click", function(e) {
   }
 });
 </script>
+<script>
+document.addEventListener("click", function(e) {
+  if (!e.target) return;
+  if (e.target.id === "langMr") window._forceLang = "mr";
+  if (e.target.id === "langHi") window._forceLang = "hi";
+  if (e.target.id === "langEn") window._forceLang = "en";
+
+  if (e.target.id === "speakBtn") {
+    var raw = document.getElementById("inputWords").value.trim().toLowerCase();
+    if (!raw) return;
+    setTimeout(function() {
+      if (window._forceLang === "mr") {
+        var out = document.getElementById("spokenOutput");
+        var mrText = "माफ करा, मला तातडीच्या मदतीची गरज आहे.";
+        if (raw.indexOf("water") !== -1) mrText = "कृपया मला पिण्यासाठी थोडे पाणी द्या.";
+        else if (raw.indexOf("pain") !== -1) mrText = "मला छातीत खूप दुखत आहे, कृपया लगेच डॉक्टरांना बोलवा.";
+        else if (raw.indexOf("medicine") !== -1) mrText = "मला ताप आहे, कृपया मला औषध द्या.";
+        out.innerText = mrText;
+        window.speechSynthesis.cancel();
+        var u = new SpeechSynthesisUtterance(mrText);
+        u.lang = "hi-IN";
+        window.speechSynthesis.speak(u);
+      }
+    }, 1100);
+  }
+});
+</script>
